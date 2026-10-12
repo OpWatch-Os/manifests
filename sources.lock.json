@@ -323,7 +323,14 @@
         "development_branch": "refs/heads/opwatchos-17.0",
         "development_revision_is_immutable": false,
         "upstream_project_children_preserved": true,
-        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+        "organization_baseline_commit": "f5311234fcf561df1c20d468a5072c103cc55ba0",
+        "publication_kind": "source-snapshot",
+        "upstream_history_preserved": false,
+        "source_tree": "3a9df5486bd2b0d48cf22a4df8b8e097d36da07d",
+        "upstream_tree_identical": true,
+        "source_file_count": 3017,
+        "publication_verified": true,
+        "snapshot_reason": "GitHub rejects oversized JSON blobs present only in upstream history."
       },
       {
         "upstream_name": "platform/packages/modules/Bluetooth",
@@ -391,8 +398,10 @@
         "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
       }
     ],
-    "baseline_scope": "Twenty platform replacements use canonical Google commit IDs. Device/vendor main and other upstream release tags retain their documented revision semantics.",
-    "github_parent_scope": "GitHub fork parents may be community AOSP mirrors. Canonical release identity comes from Google commit IDs, not the mirror name. Connectivity is a selected-release Google mirror rather than a native GitHub fork."
+    "baseline_scope": "Nineteen platform replacements use canonical Google commit IDs. Connectivity uses a new import commit with the identical canonical source tree and no upstream history. Device/vendor are pinned by local-pinned-manifest.xml; other upstream projects retain official release tags.",
+    "github_parent_scope": "Nineteen native GitHub forks may have community AOSP mirrors as parents; their baseline commit IDs match canonical Google release commits. Connectivity is a source snapshot whose Git tree matches canonical Google exactly, without upstream history. msm-extra is a separate selected-branch Google Git mirror with its history preserved.",
+    "canonical_commit_baseline_count": 19,
+    "source_snapshot_baseline_count": 1
   },
   "device_vendor_pinned_baseline": {
     "manifest": "local-pinned-manifest.xml",
