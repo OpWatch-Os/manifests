@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest>
+  <notice>Riferimento sperimentale separato: moduli Qualcomm SW5100 dal ramo Android 15 QPR2. Non sostituisce i moduli OnePlus A.123 e non ne prova la compatibilita.</notice>
+  <remote name="opwatch" fetch="https://github.com/OpWatch-Os/" />
+  <default remote="opwatch" sync-j="2" sync-c="true" sync-tags="false" />
+  <project name="android_kernel_google_msm-extra"
+           path="optional/upstream-msm-extra"
+           revision="a4327f95421b0070c11fe9c70d0fd05466bf642c"
+           upstream="refs/heads/android-msm-sw5100-5.15-android15-qpr2"
+           groups="reference,experimental,sw5100">
+    <annotation name="UPSTREAM_URL" value="https://android.googlesource.com/kernel/msm-extra" />
+  </project>
+</manifest>

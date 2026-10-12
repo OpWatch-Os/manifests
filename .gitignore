@@ -1,0 +1,11 @@
+# Local repo workspaces and generated outputs do not belong in the manifest repo.
+.repo/
+src/
+references/
+optional/
+out/
+*.img
+*.zip
+*.etl
+*.pcap*
+__pycache__/

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "target": {
+    "model": "OnePlus Watch 3 43 mm",
+    "device": "OPWE242",
+    "source_release": "A.123",
+    "source_kernel": "5.15.167",
+    "observed_stock_release": "A.165",
+    "observed_stock_kernel": "5.15.185-android14-11"
+  },
+  "kernel_manifest": "kernel.xml",
+  "kernel_build_verified": false,
+  "repo_sync_verified": false,
+  "flashable": false,
+  "projects": [
+    {
+      "name": "android_kernel_modules_and_devicetree_oneplus_sw5100",
+      "upstream": "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sw5100",
+      "organization_fork": "https://github.com/OpWatch-Os/android_kernel_modules_and_devicetree_oneplus_sw5100",
+      "branch": "sw5100_wear_os_5.0_oneplus_watch_3_43mm",
+      "revision": "024d4ff6705d3d00256a3af32b25cc22ccde0782",
+      "path": "src/oneplus-sw5100",
+      "manifest": "kernel.xml"
+    },
+    {
+      "name": "android_kernel_oneplus_sw5100",
+      "upstream": "https://github.com/OnePlusOSS/android_kernel_oneplus_sw5100",
+      "organization_fork": "https://github.com/OpWatch-Os/android_kernel_oneplus_sw5100",
+      "branch": "sw5100_wear_os_5.0_oneplus_watch_3_43mm",
+      "revision": "824c7022b19eabb6c0831924da134725e6068e40",
+      "path": "src/oneplus-sw5100/kernel_platform/msm-kernel",
+      "manifest": "kernel.xml"
+    },
+    {
+      "name": "android_kernel_google_msm-extra",
+      "upstream": "https://android.googlesource.com/kernel/msm-extra",
+      "organization_mirror": "https://github.com/OpWatch-Os/android_kernel_google_msm-extra",
+      "mirror_type": "Selected upstream branch with Git history; no GitHub fork relationship.",
+      "branch": "android-msm-sw5100-5.15-android15-qpr2",
+      "revision": "a4327f95421b0070c11fe9c70d0fd05466bf642c",
+      "tree": "12eeed05d03cdbb1b307f6d8fa72c067a6578548",
+      "path": "optional/upstream-msm-extra",
+      "manifest": "upstream-msm-extra.xml",
+      "optional": true,
+      "experimental": true,
+      "compatibility_with_opwe242_verified": false,
+      "qualcomm_release": "LW.UM.2.3.r1-03800-SW5100.0"
+    }
+  ],
+  "platform_reference": {
+    "upstream": "https://android.googlesource.com/platform/manifest",
+    "release": "android-17.0.0_r1",
+    "revision": "5bc9a7ce1cd78dd53613bbfd0ebf506e1e4adb0f",
+    "included_in_kernel_workspace": false,
+    "provides_complete_wear_os": false
+  },
+  "unresolved_kernel_inputs": [
+    { "path": "kernel_platform/common", "revision": null, "reason": "Mixed GKI build referenced by published configurations; compatible revision unverified." },
+    { "path": "kernel_platform/prebuilts/clang/host/linux-x86/clang-r487747c", "revision": null, "reason": "Required Clang version is published; a compatible verified toolchain source is not locked yet." },
+    { "path": "kernel_platform/prebuilts/kernel-build-tools", "revision": null, "reason": "Referenced by build environment; compatible revision unverified." },
+    { "path": "kernel_platform/external/dtc", "revision": null, "reason": "Referenced by MSM build configuration; compatible revision unverified." },
+    { "path": "kernel_platform/build/gettop.sh", "revision": null, "reason": "Referenced by published build.sh but absent in the examined modules archive." }
+  ],
+  "included_tools": [
+    "kernel_platform/build/kernel/build-tools/path/linux-x86",
+    "kernel_platform/build/kernel/build-tools/sysroot"
+  ],
+  "license_scope": "Apache-2.0 applies only to original manifest files and documentation in this repository; upstream licenses are retained."
+}
