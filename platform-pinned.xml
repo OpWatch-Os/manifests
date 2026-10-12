@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+  <!-- SPDX-License-Identifier: Apache-2.0; upstream project definitions and source licenses retained. -->
+  <remove-project name="platform/frameworks/base" />
+  <remove-project name="platform/system/core" />
+  <remove-project name="platform/build" />
+  <remove-project name="platform/bionic" />
+  <remove-project name="platform/art" />
+  <remove-project name="platform/build/soong" />
+  <remove-project name="platform/frameworks/native" />
+  <remove-project name="platform/frameworks/av" />
+  <remove-project name="platform/system/sepolicy" />
+  <remove-project name="platform/system/libvintf" />
+  <remove-project name="platform/hardware/interfaces" />
+  <remove-project name="platform/hardware/libhardware" />
+  <remove-project name="platform/packages/apps/Settings" />
+  <remove-project name="platform/packages/modules/Permission" />
+  <remove-project name="platform/packages/modules/Connectivity" />
+  <remove-project name="platform/packages/modules/Bluetooth" />
+  <remove-project name="platform/system/libhidl" />
+  <remove-project name="platform/system/hwservicemanager" />
+  <remove-project name="platform/build/blueprint" />
+  <remove-project name="platform/system/tools/mkbootimg" />
+  <project path="frameworks/base" name="android_platform_frameworks_base" groups="pdk-cw-fs,pdk-fs,sysui-studio,opwatch" remote="opwatch" revision="94b4c163b7dfe5ce3607f7bb8456f9573f7de57d" upstream="refs/heads/opwatchos-17.0" />
+  <project path="system/core" name="android_platform_system_core" groups="pdk,opwatch" remote="opwatch" revision="545d2487e38192a2ce25040897ced877cf6b4f53" upstream="refs/heads/opwatchos-17.0" />
+  <project path="build/make" name="android_platform_build" groups="pdk,sysui-studio,opwatch" remote="opwatch" revision="5ce6f787337d0223710bf7d4a16dbe6d2a35f777" upstream="refs/heads/opwatchos-17.0">
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <project path="bionic" name="android_platform_bionic" groups="pdk,opwatch" remote="opwatch" revision="06356e41c5ed7b12220b24c05ba4fdb873b126a7" upstream="refs/heads/opwatchos-17.0" />
+  <project path="art" name="android_platform_art" groups="pdk,opwatch" remote="opwatch" revision="b753cf97923c3695338d21466fa14c57b480a59a" upstream="refs/heads/opwatchos-17.0" />
+  <project path="build/soong" name="android_platform_build_soong" groups="pdk,tradefed,sysui-studio,opwatch" remote="opwatch" revision="6722dd8833db7482df1a2543ca3fcf67ddf0f7b1" upstream="refs/heads/opwatchos-17.0">
+    <linkfile src="root.bp" dest="Android.bp" />
+    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+  </project>
+  <project path="frameworks/native" name="android_platform_frameworks_native" groups="pdk,sysui-studio,opwatch" remote="opwatch" revision="ae266dcb706d083868578cfedce381ef44488a07" upstream="refs/heads/opwatchos-17.0" />
+  <project path="frameworks/av" name="android_platform_frameworks_av" groups="pdk,sysui-studio,opwatch" remote="opwatch" revision="475269ec44acec82792be6b01fb8e16357d4d2c8" upstream="refs/heads/opwatchos-17.0" />
+  <project path="system/sepolicy" name="android_platform_system_sepolicy" groups="pdk,opwatch" remote="opwatch" revision="e066568e98d86db31a9346d30977f3632fa7073c" upstream="refs/heads/opwatchos-17.0" />
+  <project path="system/libvintf" name="android_platform_system_libvintf" groups="pdk,opwatch" remote="opwatch" revision="df89ad736e14ac375f61d50fa543ae7cd746a140" upstream="refs/heads/opwatchos-17.0" />
+  <project path="hardware/interfaces" name="android_platform_hardware_interfaces" groups="pdk,sysui-studio,opwatch" remote="opwatch" revision="0162af698935100a590b7359581ac8b1b80693e5" upstream="refs/heads/opwatchos-17.0" />
+  <project path="hardware/libhardware" name="android_platform_hardware_libhardware" groups="pdk,opwatch" remote="opwatch" revision="97ee3e33ec5ba48c0eca8341ed377ac4497a0678" upstream="refs/heads/opwatchos-17.0" />
+  <project path="packages/apps/Settings" name="android_platform_packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio,opwatch" remote="opwatch" revision="213829fb67f5e070029e0513a088f31bc8f5c1ed" upstream="refs/heads/opwatchos-17.0" />
+  <project path="packages/modules/Permission" name="android_platform_packages_modules_Permission" groups="pdk-cw-fs,pdk-fs,opwatch" remote="opwatch" revision="1093eca7407576c72e51b1a88550ee0667a6e5dc" upstream="refs/heads/opwatchos-17.0" />
+  <project path="packages/modules/Connectivity" name="android_platform_packages_modules_Connectivity" groups="pdk-cw-fs,pdk-fs,opwatch" remote="opwatch" revision="347fbd34b368d19f0d87e908ea101eed3601a731" upstream="refs/heads/opwatchos-17.0" />
+  <project path="packages/modules/Bluetooth" name="android_platform_packages_modules_Bluetooth" groups="pdk,opwatch" remote="opwatch" revision="c77db469de80f86660bc053bec4dee0c5d4b947c" upstream="refs/heads/opwatchos-17.0" />
+  <project path="system/libhidl" name="android_platform_system_libhidl" groups="pdk,sysui-studio,opwatch" remote="opwatch" revision="061055fc4dad78e5d25a77d9217001794656f16b" upstream="refs/heads/opwatchos-17.0" />
+  <project path="system/hwservicemanager" name="android_platform_system_hwservicemanager" groups="pdk,opwatch" remote="opwatch" revision="60271965cf6b055ed82b2e1ae0bf74b2c34a6af2" upstream="refs/heads/opwatchos-17.0" />
+  <project path="build/blueprint" name="android_platform_build_blueprint" groups="pdk,tradefed,opwatch" remote="opwatch" revision="7f2058de8155b05ea3c3f8317d33bfe732cacf8b" upstream="refs/heads/opwatchos-17.0" />
+  <project path="system/tools/mkbootimg" name="android_platform_system_tools_mkbootimg" groups="pdk,opwatch" remote="opwatch" revision="4a27dd13adf9846e12d585d6fe99a375ebb58396" upstream="refs/heads/opwatchos-17.0" />
+</manifest>

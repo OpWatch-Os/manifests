@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <include name="aosp.xml" />
+  <include name="local-manifest.xml" />
+  <include name="platform.xml" />
+</manifest>

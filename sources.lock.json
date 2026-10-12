@@ -52,18 +52,363 @@
     "release": "android-17.0.0_r1",
     "revision": "5bc9a7ce1cd78dd53613bbfd0ebf506e1e4adb0f",
     "included_in_kernel_workspace": false,
-    "provides_complete_wear_os": false
+    "provides_complete_wear_os": false,
+    "manifest_file": "aosp.xml",
+    "source_document": "https://android.googlesource.com/platform/manifest/+/5bc9a7ce1cd78dd53613bbfd0ebf506e1e4adb0f/default.xml?format=TEXT",
+    "source_sha256": "76ef74339da1e0c973d1ec7cb92045e823223a7724d9aa453b4cab4e246122c4",
+    "source_bytes": 111646,
+    "published_sha256": "d2ac8186ed1ef4e9d39782ae7f1d91cbb7bb0417949652eece0d62f67fb83b4f",
+    "published_bytes": 111676,
+    "project_count": 1087,
+    "default_group_project_count": 1084,
+    "project_revision": "refs/tags/android-17.0.0_r1",
+    "all_project_commits_independently_resolved": false,
+    "catalog_file": "aosp17-project-catalog.json",
+    "modifications": [
+      "Only remote fetch changed from relative .. to absolute https://android.googlesource.com."
+    ],
+    "upstream_license_retained": true,
+    "integration_manifest": "opwatch.xml",
+    "local_overlay": "local-manifest.xml"
   },
   "unresolved_kernel_inputs": [
-    { "path": "kernel_platform/common", "revision": null, "reason": "Mixed GKI build referenced by published configurations; compatible revision unverified." },
-    { "path": "kernel_platform/prebuilts/clang/host/linux-x86/clang-r487747c", "revision": null, "reason": "Required Clang version is published; a compatible verified toolchain source is not locked yet." },
-    { "path": "kernel_platform/prebuilts/kernel-build-tools", "revision": null, "reason": "Referenced by build environment; compatible revision unverified." },
-    { "path": "kernel_platform/external/dtc", "revision": null, "reason": "Referenced by MSM build configuration; compatible revision unverified." },
-    { "path": "kernel_platform/build/gettop.sh", "revision": null, "reason": "Referenced by published build.sh but absent in the examined modules archive." }
+    {
+      "path": "kernel_platform/common",
+      "revision": null,
+      "reason": "Mixed GKI build referenced by published configurations; compatible revision unverified."
+    },
+    {
+      "path": "kernel_platform/prebuilts/clang/host/linux-x86/clang-r487747c",
+      "revision": null,
+      "reason": "Required Clang version is published; a compatible verified toolchain source is not locked yet."
+    },
+    {
+      "path": "kernel_platform/prebuilts/kernel-build-tools",
+      "revision": null,
+      "reason": "Referenced by build environment; compatible revision unverified."
+    },
+    {
+      "path": "kernel_platform/external/dtc",
+      "revision": null,
+      "reason": "Referenced by MSM build configuration; compatible revision unverified."
+    },
+    {
+      "path": "kernel_platform/build/gettop.sh",
+      "revision": null,
+      "reason": "Referenced by published build.sh but absent in the examined modules archive."
+    }
   ],
   "included_tools": [
     "kernel_platform/build/kernel/build-tools/path/linux-x86",
     "kernel_platform/build/kernel/build-tools/sysroot"
   ],
-  "license_scope": "Apache-2.0 applies only to original manifest files and documentation in this repository; upstream licenses are retained."
+  "license_scope": "Apache-2.0 applies to original integration manifests and documentation. The derived official aosp.xml and acquired sources retain upstream conditions; see UPSTREAM-NOTICE.md.",
+  "first_party_projects": [
+    {
+      "name": "android_device_oneplus_OPWE242",
+      "remote": "https://github.com/OpWatch-Os/",
+      "path": "device/oneplus/OPWE242",
+      "revision": "refs/heads/main",
+      "revision_is_immutable": false,
+      "scope": "Experimental device scaffold; no complete lunch product."
+    },
+    {
+      "name": "android_vendor_oneplus_OPWE242",
+      "remote": "https://github.com/OpWatch-Os/",
+      "path": "vendor/oneplus/OPWE242",
+      "revision": "refs/heads/main",
+      "revision_is_immutable": false,
+      "scope": "Public vendor requirements and development tools; proprietary files absent."
+    }
+  ],
+  "platform_forks": {
+    "count": 20,
+    "development_manifest": "platform.xml",
+    "baseline_manifest": "platform-pinned.xml",
+    "integration_development_manifest": "opwatch.xml",
+    "integration_baseline_manifest": "opwatch-pinned.xml",
+    "all_sources_manifest": "aosp.xml",
+    "source_revision": "refs/tags/android-17.0.0_r1",
+    "entries": [
+      {
+        "upstream_name": "platform/frameworks/base",
+        "path": "frameworks/base",
+        "upstream": "https://android.googlesource.com/platform/frameworks/base",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "94b4c163b7dfe5ce3607f7bb8456f9573f7de57d",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_frameworks_base",
+        "organization_project_name": "android_platform_frameworks_base",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/system/core",
+        "path": "system/core",
+        "upstream": "https://android.googlesource.com/platform/system/core",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "545d2487e38192a2ce25040897ced877cf6b4f53",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_system_core",
+        "organization_project_name": "android_platform_system_core",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/build",
+        "path": "build/make",
+        "upstream": "https://android.googlesource.com/platform/build",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "5ce6f787337d0223710bf7d4a16dbe6d2a35f777",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_build",
+        "organization_project_name": "android_platform_build",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/bionic",
+        "path": "bionic",
+        "upstream": "https://android.googlesource.com/platform/bionic",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "06356e41c5ed7b12220b24c05ba4fdb873b126a7",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_bionic",
+        "organization_project_name": "android_platform_bionic",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/art",
+        "path": "art",
+        "upstream": "https://android.googlesource.com/platform/art",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "b753cf97923c3695338d21466fa14c57b480a59a",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_art",
+        "organization_project_name": "android_platform_art",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/build/soong",
+        "path": "build/soong",
+        "upstream": "https://android.googlesource.com/platform/build/soong",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "6722dd8833db7482df1a2543ca3fcf67ddf0f7b1",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_build_soong",
+        "organization_project_name": "android_platform_build_soong",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/frameworks/native",
+        "path": "frameworks/native",
+        "upstream": "https://android.googlesource.com/platform/frameworks/native",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "ae266dcb706d083868578cfedce381ef44488a07",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_frameworks_native",
+        "organization_project_name": "android_platform_frameworks_native",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/frameworks/av",
+        "path": "frameworks/av",
+        "upstream": "https://android.googlesource.com/platform/frameworks/av",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "475269ec44acec82792be6b01fb8e16357d4d2c8",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_frameworks_av",
+        "organization_project_name": "android_platform_frameworks_av",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/system/sepolicy",
+        "path": "system/sepolicy",
+        "upstream": "https://android.googlesource.com/platform/system/sepolicy",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "e066568e98d86db31a9346d30977f3632fa7073c",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_system_sepolicy",
+        "organization_project_name": "android_platform_system_sepolicy",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/system/libvintf",
+        "path": "system/libvintf",
+        "upstream": "https://android.googlesource.com/platform/system/libvintf",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "df89ad736e14ac375f61d50fa543ae7cd746a140",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_system_libvintf",
+        "organization_project_name": "android_platform_system_libvintf",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/hardware/interfaces",
+        "path": "hardware/interfaces",
+        "upstream": "https://android.googlesource.com/platform/hardware/interfaces",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "0162af698935100a590b7359581ac8b1b80693e5",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_hardware_interfaces",
+        "organization_project_name": "android_platform_hardware_interfaces",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/hardware/libhardware",
+        "path": "hardware/libhardware",
+        "upstream": "https://android.googlesource.com/platform/hardware/libhardware",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "97ee3e33ec5ba48c0eca8341ed377ac4497a0678",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_hardware_libhardware",
+        "organization_project_name": "android_platform_hardware_libhardware",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/packages/apps/Settings",
+        "path": "packages/apps/Settings",
+        "upstream": "https://android.googlesource.com/platform/packages/apps/Settings",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "213829fb67f5e070029e0513a088f31bc8f5c1ed",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_packages_apps_Settings",
+        "organization_project_name": "android_platform_packages_apps_Settings",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/packages/modules/Permission",
+        "path": "packages/modules/Permission",
+        "upstream": "https://android.googlesource.com/platform/packages/modules/Permission",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "1093eca7407576c72e51b1a88550ee0667a6e5dc",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_packages_modules_Permission",
+        "organization_project_name": "android_platform_packages_modules_Permission",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/packages/modules/Connectivity",
+        "path": "packages/modules/Connectivity",
+        "upstream": "https://android.googlesource.com/platform/packages/modules/Connectivity",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "347fbd34b368d19f0d87e908ea101eed3601a731",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_packages_modules_Connectivity",
+        "organization_project_name": "android_platform_packages_modules_Connectivity",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/packages/modules/Bluetooth",
+        "path": "packages/modules/Bluetooth",
+        "upstream": "https://android.googlesource.com/platform/packages/modules/Bluetooth",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "c77db469de80f86660bc053bec4dee0c5d4b947c",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_packages_modules_Bluetooth",
+        "organization_project_name": "android_platform_packages_modules_Bluetooth",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/system/libhidl",
+        "path": "system/libhidl",
+        "upstream": "https://android.googlesource.com/platform/system/libhidl",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "061055fc4dad78e5d25a77d9217001794656f16b",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_system_libhidl",
+        "organization_project_name": "android_platform_system_libhidl",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/system/hwservicemanager",
+        "path": "system/hwservicemanager",
+        "upstream": "https://android.googlesource.com/platform/system/hwservicemanager",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "60271965cf6b055ed82b2e1ae0bf74b2c34a6af2",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_system_hwservicemanager",
+        "organization_project_name": "android_platform_system_hwservicemanager",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/build/blueprint",
+        "path": "build/blueprint",
+        "upstream": "https://android.googlesource.com/platform/build/blueprint",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "7f2058de8155b05ea3c3f8317d33bfe732cacf8b",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_build_blueprint",
+        "organization_project_name": "android_platform_build_blueprint",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      },
+      {
+        "upstream_name": "platform/system/tools/mkbootimg",
+        "path": "system/tools/mkbootimg",
+        "upstream": "https://android.googlesource.com/platform/system/tools/mkbootimg",
+        "release_tag": "android-17.0.0_r1",
+        "baseline_commit": "4a27dd13adf9846e12d585d6fe99a375ebb58396",
+        "organization_repository": "https://github.com/OpWatch-Os/android_platform_system_tools_mkbootimg",
+        "organization_project_name": "android_platform_system_tools_mkbootimg",
+        "development_branch": "refs/heads/opwatchos-17.0",
+        "development_revision_is_immutable": false,
+        "upstream_project_children_preserved": true,
+        "publication_verification": "Root agent verifies GitHub branch heads and canonical objects before publication."
+      }
+    ],
+    "baseline_scope": "Twenty platform replacements use canonical Google commit IDs. Device/vendor main and other upstream release tags retain their documented revision semantics.",
+    "github_parent_scope": "GitHub fork parents may be community AOSP mirrors. Canonical release identity comes from Google commit IDs, not the mirror name. Connectivity is a selected-release Google mirror rather than a native GitHub fork."
+  },
+  "device_vendor_pinned_baseline": {
+    "manifest": "local-pinned-manifest.xml",
+    "projects": [
+      {
+        "name": "android_device_oneplus_OPWE242",
+        "path": "device/oneplus/OPWE242",
+        "revision": "01b7ecb462c253c9184e176aed789cf4f350b52e",
+        "upstream": "refs/heads/main"
+      },
+      {
+        "name": "android_vendor_oneplus_OPWE242",
+        "path": "vendor/oneplus/OPWE242",
+        "revision": "2eb5c502ecd32b1a9e59866121ad089d91b5e04a",
+        "upstream": "refs/heads/main"
+      }
+    ]
+  }
 }

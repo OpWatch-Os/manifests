@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+  <remote name="opwatch" fetch="https://github.com/OpWatch-Os/" />
+  <project name="android_device_oneplus_OPWE242" path="device/oneplus/OPWE242" remote="opwatch" revision="01b7ecb462c253c9184e176aed789cf4f350b52e" groups="opwatch,opwe242,device" upstream="refs/heads/main" />
+  <project name="android_vendor_oneplus_OPWE242" path="vendor/oneplus/OPWE242" remote="opwatch" revision="2eb5c502ecd32b1a9e59866121ad089d91b5e04a" groups="opwatch,opwe242,vendor" upstream="refs/heads/main" />
+</manifest>

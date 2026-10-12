@@ -1,8 +1,40 @@
 # OpWatch-Os manifests
 
-Manifest Android `repo` per organizzare i sorgenti del **OnePlus Watch 3 43 mm, OPWE242**. Il manifest principale acquisisce le due pubblicazioni ufficiali OnePlus relative ad A.123 / Wear OS 5, fissate a commit precisi. I fork conservano codice, storia e licenze upstream.
+Manifest Android `repo` per organizzare i sorgenti del **OnePlus Watch 3 43 mm, OPWE242**. `aosp.xml` contiene il manifest pubblico completo di Android 17 r1; `opwatch.xml` aggiunge i repository del dispositivo e sostituisce 20 componenti platform con i repository OpWatch-Os modificabili. `kernel.xml` acquisisce le due pubblicazioni ufficiali OnePlus relative ad A.123 / Wear OS 5, fissate a commit precisi. I repository conservano codice, storia e licenze upstream.
 
-Questo workspace serve allo sviluppo e all'analisi del kernel. Un prodotto Android completo, i componenti proprietari Wear OS, una ROM compilata e un percorso di installazione non sono ancora disponibili. La versione dei sorgenti pubblicati è **Linux 5.15.167**; il dispositivo A.165 osservato usa **5.15.185**, quindi la corrispondenza con il kernel corrente e la compatibilità dei moduli restano da verificare.
+I sorgenti servono allo sviluppo del port. Un prodotto OPWE242 completo, i componenti proprietari Wear OS, una ROM compilata e un percorso di installazione non sono ancora disponibili. La versione dei sorgenti kernel pubblicati è **Linux 5.15.167**; il dispositivo A.165 osservato usa **5.15.185**, quindi la corrispondenza con il kernel corrente e la compatibilità dei moduli restano da verificare.
+
+## Acquisire Android 17 completo
+
+`aosp.xml` conserva tutti i **1.087 progetti** del manifest ufficiale al commit `5bc9a7ce1cd78dd53613bbfd0ebf506e1e4adb0f`. Le revisioni dei progetti sono il tag `refs/tags/android-17.0.0_r1`; i singoli commit non sono stati risolti indipendentemente. Il gruppo predefinito comprende 1.084 progetti: tre sono marcati `notdefault`. Provenienza, hash e modifica del solo URL remoto sono in [UPSTREAM-NOTICE.md](UPSTREAM-NOTICE.md) e `sources.lock.json`; [aosp17-project-catalog.json](aosp17-project-catalog.json) elenca tutti i componenti.
+
+Con Git, Python 3 e `repo` installati, da una directory vuota su Linux:
+
+```sh
+mkdir -p ~/opwatch-aosp
+cd ~/opwatch-aosp
+repo init -u https://github.com/OpWatch-Os/manifests -b main -m aosp.xml
+repo sync -c -j4
+```
+
+Il download AOSP completo richiede molte risorse: predisporre il sistema secondo i [requisiti di build Android](https://source.android.com/docs/setup/start/requirements). `repo sync` scarica il gruppo predefinito; per includere anche tutti i progetti `notdefault`, passare `-g all` a `repo init`.
+
+Per lavorare sui componenti modificabili OpWatch-Os e sugli scaffold del dispositivo, usare il manifest integrato:
+
+```sh
+repo init -u https://github.com/OpWatch-Os/manifests -b main -m opwatch.xml
+repo sync -c -j4
+```
+
+`platform.xml` sostituisce 20 progetti AOSP mantenendo percorsi, gruppi preesistenti e tutti i `copyfile`/`linkfile` originali, compresi quelli essenziali di `build/make`. I repository platform seguono il ramo modificabile `opwatchos-17.0`. La base di partenza di ogni componente è il commit canonico del tag Google Android 17 r1 registrato nel lock.
+
+`opwatch-pinned.xml` usa invece `platform-pinned.xml`, che fissa i 20 componenti ai commit Google verificati, e `local-pinned-manifest.xml`, che fissa i due scaffold device/vendor ai commit pubblicati. Gli altri progetti AOSP mantengono il tag ufficiale. Per un blocco immutabile dell'intero checkout, dopo una sincronizzazione riuscita esportare `repo manifest -r` e registrare anche tutti gli input esterni di build.
+
+I progetti modificabili comprendono framework base/native/AV, runtime ART e bionic, build make/Soong/Blueprint, system core/SELinux/VINTF/HIDL, interfacce hardware, Settings, Permission, Connectivity, Bluetooth e mkbootimg. L'elenco preciso di 20 repository è in `sources.lock.json`. I fork GitHub possono avere come parent un mirror pubblico della comunità: il parent non viene presentato come repository Google ufficiale. La corrispondenza della base deriva dai commit del tag Google. Connectivity è conservato come mirror Git del rilascio selezionato, distinto da un fork nativo GitHub.
+
+Per aggiungere soltanto gli scaffold a un checkout AOSP upstream, copiare `local-manifest.xml` da questo repository in `.repo/local_manifests/opwatch.xml`, poi eseguire `repo sync`. In questo caso non usare anche il wrapper `opwatch.xml`, perché definirebbe due volte gli stessi progetti. Con gli overlay di sviluppo usare i manifest normali, senza attivare `--use-superproject`: il superproject conservato in `aosp.xml` descrive la base Google, non i rami modificati OpWatch-Os.
+
+I due repository aggiunti sono `android_device_oneplus_OPWE242` in `device/oneplus/OPWE242` e `android_vendor_oneplus_OPWE242` in `vendor/oneplus/OPWE242`. Seguono intenzionalmente `main`, un ramo modificabile. Contengono configurazioni sperimentali, descrittori pubblici e strumenti di sviluppo; non definiscono ancora un prodotto `lunch` completo. Il manifest integrato contiene 1.089 progetti dopo le 20 sostituzioni e l'aggiunta dei due scaffold. L'acquisizione dei sorgenti non è una compilazione o una verifica di avvio.
 
 ## Acquisire i sorgenti kernel
 
@@ -61,12 +93,12 @@ Il manifest fissa il commit `a4327f95421b0070c11fe9c70d0fd05466bf642c` e usa il 
 
 ## Base Android e Wear OS
 
-La base Android 17 `android-17.0.0_r1` è registrata come riferimento separato in `sources.lock.json`. Il suo manifest upstream gestisce le numerose dipendenze della piattaforma; queste non sono copiate nel workspace kernel. AOSP e i sorgenti kernel pubblicati non forniscono automaticamente i componenti proprietari Google Wear OS o un prodotto OPWE242 completo.
+La base Android 17 `android-17.0.0_r1` è acquisibile con `aosp.xml`, separatamente dal workspace kernel. Il manifest conserva dipendenze, gruppi e link pubblicati da Google. AOSP e i sorgenti kernel pubblicati non forniscono automaticamente i componenti proprietari Google Wear OS o un prodotto OPWE242 completo.
 
 Il port richiede ancora device tree Android del modello, contratti OEM e HAL, compatibilità ARM32/ARM64, grafica, SELinux, VINTF, AVB e stock corrispondente. Questi manifest non acquisiscono immagini stock, dati personali, credenziali, log del dispositivo o binari proprietari.
 
 ## Licenze e formato
 
-I manifest e la documentazione originale di questo repository sono distribuiti con [Apache License 2.0](LICENSE). I repository acquisiti mantengono le loro licenze; questa licenza non modifica quella del kernel o dei moduli.
+I manifest di integrazione e la documentazione originale di questo repository sono distribuiti con [Apache License 2.0](LICENSE). `aosp.xml` deriva dal manifest ufficiale Google; la [provenienza](UPSTREAM-NOTICE.md) e le condizioni upstream restano applicabili. I repository acquisiti mantengono le loro licenze; la licenza dei nostri file non modifica quella del kernel, dei moduli o degli altri componenti.
 
 La struttura XML segue il [formato ufficiale di `repo`](https://gerrit.googlesource.com/git-repo/+/HEAD/docs/manifest-format.md). La verifica locale controlla XML, percorsi e coerenza dei commit nel lock; il download con `repo sync` e la compilazione Linux devono ancora essere eseguiti.
